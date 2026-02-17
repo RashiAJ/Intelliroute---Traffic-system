@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Video Feed Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .video-container { 
+            border: 2px solid #333; 
+            border-radius: 8px; 
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        .status { 
+            padding: 10px; 
+            margin: 10px 0; 
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚦 Live Traffic Camera Feed Test</h1>
+        
+        <div class="status info">
+            📡 Testing video feed from: http://localhost:5000/video_feed
+        </div>
+        
+        <div class="video-container">
+            <img id="videoFeed" 
+                 src="http://localhost:5000/video_feed" 
+                 alt="Live Camera Feed"
+                 style="width: 100%; height: auto; display: block;"
+                 onload="showSuccess()"
+                 onerror="showError()">
+        </div>
+        
+        <div id="status" class="status" style="display: none;">
+            Status will appear here...
+        </div>
+        
+        <div class="status info">
+            <h3>📋 Instructions:</h3>
+            <ul>
+                <li>If you see a live video feed above, the camera streaming is working!</li>
+                <li>If you see "SIMULATION MODE", the camera is not active</li>
+                <li>If you see an error, check that the backend server is running</li>
+                <li>Make sure your camera is not being used by another application</li>
+            </ul>
+        </div>
+        
+        <div class="status info">
+            <h3>🔧 Troubleshooting:</h3>
+            <ul>
+                <li>Backend server: <a href="http://localhost:5000/camera_status" target="_blank">Check Status</a></li>
+                <li>Dashboard: <a href="http://localhost:3000" target="_blank">Open Dashboard</a></li>
+                <li>Camera test: <a href="http://localhost:5000/test_camera/north" target="_blank">Test North Camera</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function showSuccess() {
+            const status = document.getElementById('status');
+            status.className = 'status success';
+            status.innerHTML = '✅ Video feed loaded successfully! Your camera is working.';
+            status.style.display = 'block';
+        }
+        
+        function showError() {
+            const status = document.getElementById('status');
+            status.className = 'status error';
+            status.innerHTML = '❌ Failed to load video feed. Check that the backend server is running and camera is available.';
+            status.style.display = 'block';
+        }
+        
+        // Auto-refresh every 30 seconds to handle connection issues
+        setTimeout(() => {
+            const img = document.getElementById('videoFeed');
+            const currentSrc = img.src;
+            img.src = '';
+            img.src = currentSrc + '?t=' + new Date().getTime();
+        }, 30000);
+    </script>
+</body>
+</html>

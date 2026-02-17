@@ -1,0 +1,112 @@
+{
+  "cameras": {
+    "north": {
+      "source": 0,
+      "roi": [
+        [
+          100,
+          50
+        ],
+        [
+          300,
+          50
+        ],
+        [
+          300,
+          200
+        ],
+        [
+          100,
+          200
+        ]
+      ],
+      "enabled": true,
+      "description": "Northbound traffic camera"
+    },
+    "south": {
+      "source": 1,
+      "roi": [
+        [
+          100,
+          300
+        ],
+        [
+          300,
+          300
+        ],
+        [
+          300,
+          450
+        ],
+        [
+          100,
+          450
+        ]
+      ],
+      "enabled": false,
+      "description": "Southbound traffic camera"
+    },
+    "east": {
+      "source": 2,
+      "roi": [
+        [
+          300,
+          100
+        ],
+        [
+          500,
+          100
+        ],
+        [
+          500,
+          300
+        ],
+        [
+          300,
+          300
+        ]
+      ],
+      "enabled": false,
+      "description": "Eastbound traffic camera"
+    },
+    "west": {
+      "source": 3,
+      "roi": [
+        [
+          50,
+          100
+        ],
+        [
+          200,
+          100
+        ],
+        [
+          200,
+          300
+        ],
+        [
+          50,
+          300
+        ]
+      ],
+      "enabled": false,
+      "description": "Westbound traffic camera"
+    }
+  },
+  "detection": {
+    "confidence": 0.4,
+    "update_interval": 1.0,
+    "show_debug": false,
+    "vehicle_classes": [
+      "car",
+      "motorcycle",
+      "bus",
+      "truck"
+    ]
+  },
+  "system": {
+    "auto_start": true,
+    "fallback_to_simulation": true,
+    "max_retry_attempts": 3
+  }
+}

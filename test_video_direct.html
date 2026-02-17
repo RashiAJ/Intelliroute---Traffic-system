@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Direct Video Feed Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .video-container {
+            width: 100%;
+            max-width: 640px;
+            margin: 20px auto;
+            border: 2px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .video-feed {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Direct Video Feed Test</h1>
+        
+        <div class="status info">
+            Testing direct connection to video feed endpoint...
+        </div>
+        
+        <div class="video-container">
+            <img id="videoFeed" class="video-feed" 
+                 src="http://localhost:5000/video_feed" 
+                 alt="Live Video Feed"
+                 onload="handleVideoLoad()"
+                 onerror="handleVideoError()">
+        </div>
+        
+        <div id="status" class="status info">
+            Loading video feed...
+        </div>
+        
+        <button onclick="testEndpoint()">Test Endpoint</button>
+        <button onclick="reloadVideo()">Reload Video</button>
+        
+        <div id="debugInfo" style="margin-top: 20px; padding: 10px; background-color: #f8f9fa; border-radius: 5px;">
+            <h3>Debug Information:</h3>
+            <div id="debugContent">Loading...</div>
+        </div>
+    </div>
+
+    <script>
+        function handleVideoLoad() {
+            document.getElementById('status').innerHTML = '✅ Video feed loaded successfully!';
+            document.getElementById('status').className = 'status success';
+            updateDebugInfo('Video loaded successfully');
+        }
+        
+        function handleVideoError() {
+            document.getElementById('status').innerHTML = '❌ Failed to load video feed';
+            document.getElementById('status').className = 'status error';
+            updateDebugInfo('Video load error');
+        }
+        
+        function testEndpoint() {
+            updateDebugInfo('Testing endpoint...');
+            fetch('http://localhost:5000/debug_camera')
+                .then(response => response.json())
+                .then(data => {
+                    updateDebugInfo('Debug data: ' + JSON.stringify(data, null, 2));
+                })
+                .catch(error => {
+                    updateDebugInfo('Error: ' + error.message);
+                });
+        }
+        
+        function reloadVideo() {
+            const img = document.getElementById('videoFeed');
+            img.src = 'http://localhost:5000/video_feed?' + new Date().getTime();
+            document.getElementById('status').innerHTML = 'Reloading video feed...';
+            document.getElementById('status').className = 'status info';
+        }
+        
+        function updateDebugInfo(message) {
+            const debugContent = document.getElementById('debugContent');
+            const timestamp = new Date().toLocaleTimeString();
+            debugContent.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+        }
+        
+        // Test endpoint on load
+        window.onload = function() {
+            testEndpoint();
+        };
+    </script>
+</body>
+</html>
+
